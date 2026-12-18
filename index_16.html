@@ -203,6 +203,30 @@ button, input, textarea { font: inherit; color: inherit; }
 .card-open:focus-visible { outline: none; }
 .card-open:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* Featured professional card + architecture diagram */
+.card-pro { grid-column: 1 / -1; flex-direction: row; }
+.card-pro .card-media { flex: 1 1 56%; aspect-ratio: 16 / 10; border-bottom: 0; border-right: 1px solid var(--rule); }
+.card-pro .card-body { flex: 1 1 44%; }
+.card-media-diagram { display: grid; place-items: center; }
+.arch { display: block; width: 100%; height: 100%; font-family: var(--sans); }
+.card-media .arch { padding: 16px 16px 40px; }
+.arch .n rect { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.5; }
+.arch .n.out rect { fill: var(--accent-soft); stroke: var(--accent); }
+.arch text { fill: var(--ink); font-size: 19px; font-weight: 600; text-anchor: middle; }
+.arch .sub { fill: var(--muted); font-size: 14px; font-weight: 500; }
+.arch .cap { fill: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-anchor: start; }
+.arch .ln { fill: none; stroke: var(--muted); stroke-width: 1.75; }
+.arch .ah { fill: var(--muted); }
+.diagram-fig { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface-2); padding: 20px; }
+.diagram-fig .arch { max-height: 460px; margin: 0 auto; }
+.diagram-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.arch-v { display: none; }
+@media (max-width: 560px) {
+  .diagram-fig { padding: 12px; }
+  .diagram-fig .arch-h { display: none; }
+  .diagram-fig .arch-v { display: block; }
+}
+
 /* ══════════════════════════════════════
    CASE STUDY DIALOG
 ══════════════════════════════════════ */
@@ -222,7 +246,6 @@ dialog.case::backdrop { background: var(--backdrop); -webkit-backdrop-filter: bl
 .par { display: grid; gap: 22px; }
 .par dt { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 .par dd { font-size: 16px; line-height: 1.65; color: var(--ink-2); }
-.ph { color: var(--muted); font-style: italic; }
 .case-side { display: grid; gap: 24px; align-content: start; }
 .case-metrics { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
 .case-metric { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
@@ -273,7 +296,7 @@ dialog.case::backdrop { background: var(--backdrop); -webkit-backdrop-filter: bl
 /* ══════════════════════════════════════
    CONTACT
 ══════════════════════════════════════ */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.contact-grid { max-width: 680px; }
 .contact-intro { font-size: 18px; color: var(--ink-2); line-height: 1.65; margin-bottom: 28px; max-width: 46ch; }
 .contact-list { list-style: none; border-top: 1px solid var(--rule); }
 .contact-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
@@ -281,20 +304,6 @@ dialog.case::backdrop { background: var(--backdrop); -webkit-backdrop-filter: bl
 .contact-row-text { display: flex; flex-direction: column; min-width: 0; }
 .contact-row-value { font-weight: 500; overflow-wrap: anywhere; }
 a.contact-row:hover .contact-row-value { color: var(--accent); }
-.form-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 32px; }
-.form-panel h3 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 20px; }
-.contact-form { display: grid; gap: 18px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.field { display: grid; gap: 6px; }
-.field label { font-size: 14px; font-weight: 600; color: var(--ink-2); }
-.input { width: 100%; font-size: 16px; padding: 11px 13px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); transition: border-color 0.2s, box-shadow 0.2s; }
-.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-textarea.input { min-height: 140px; resize: vertical; }
-.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.form-status { font-size: 14px; color: var(--muted); }
-.form-status.ok { color: var(--accent); }
-.form-status.err { color: #B4534B; }
-.hp { position: absolute; left: -9999px; }
 
 /* ══════════════════════════════════════
    FOOTER
@@ -329,7 +338,9 @@ textarea.input { min-height: 140px; resize: vertical; }
   .nav-links .mobile-only { display: block; padding-top: 16px; }
   .nav-links .mobile-only a { display: flex; border: 0; padding: 13px 20px; color: var(--bg); }
   .project-grid { grid-template-columns: 1fr; }
-  .bg-grid, .contact-grid { grid-template-columns: 1fr; gap: 56px; }
+  .card-pro { flex-direction: column; }
+  .card-pro .card-media { flex: none; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .bg-grid { grid-template-columns: 1fr; gap: 56px; }
   .case-top { grid-template-columns: 1fr; gap: 32px; }
 }
 @media (max-width: 720px) {
@@ -358,8 +369,6 @@ textarea.input { min-height: 140px; resize: vertical; }
   .cert { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
   .cert-issuer { grid-column: 1; grid-row: 2; font-size: 14px; }
   .cert-year { grid-column: 2; grid-row: 1; }
-  .form-panel { padding: 24px 20px; }
-  .form-row { grid-template-columns: 1fr; }
 }
 @media (max-width: 420px) {
   .profile-card { grid-template-columns: 1fr; }
@@ -406,11 +415,11 @@ textarea.input { min-height: 140px; resize: vertical; }
       <li><a href="#background">Background</a></li>
       <li><a href="#certifications">Certifications</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="mobile-only"><a class="btn btn-solid" href="CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a></li>
+      <li class="mobile-only"><a class="btn btn-solid" href="CV.pdf" download="Rama-Almoujahed-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a></li>
     </ul>
     <div class="nav-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      <a class="btn btn-solid btn-sm nav-cta" href="CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+      <a class="btn btn-solid btn-sm nav-cta" href="CV.pdf" download="Rama-Almoujahed-CV.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
       <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </nav>
@@ -426,7 +435,7 @@ textarea.input { min-height: 140px; resize: vertical; }
         <p class="label hero-name">Rama Almoujahed · Portfolio</p>
         <h1 id="hero-title">BI &amp; Data Analyst</h1>
         <p class="hero-sub">Power BI · DAX · SQL · Python · SAP</p>
-        <p class="hero-bio">I build Power BI dashboards that turn raw operational data into clear decisions, from banking KPIs to financial forecasting. Currently studying for an M.Sc. in Informatics and Business at FH Südwestfalen in Hagen, Germany.</p>
+        <p class="hero-bio">I build Power BI dashboards that turn raw operational data into clear decisions. At Al Baraka Bank, I worked on an ATM cash forecasting and Power BI reporting project that cut weekly report preparation in half. Currently studying for an M.Sc. in Informatics and Business at FH Südwestfalen in Hagen, Germany.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#work">View case studies<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="btn btn-line" href="#contact">Get in touch</a>
@@ -446,7 +455,7 @@ textarea.input { min-height: 140px; resize: vertical; }
     <ul class="stats" aria-label="Key figures">
       <li class="stat"><div class="stat-val">10</div><div class="stat-lbl">Portfolio projects</div></li>
       <li class="stat"><div class="stat-val">1 yr</div><div class="stat-lbl">Banking BI experience</div></li>
-      <li class="stat"><div class="stat-val">500K+</div><div class="stat-lbl">Daily transactions modeled</div></li>
+      <li class="stat"><div class="stat-val">50%</div><div class="stat-lbl">Less report prep time at Al Baraka Bank</div></li>
       <li class="stat"><div class="stat-val">8</div><div class="stat-lbl">Certifications</div></li>
     </ul>
   </div>
@@ -459,11 +468,33 @@ textarea.input { min-height: 140px; resize: vertical; }
       <p class="section-num">01 / Work</p>
       <div>
         <h2 class="section-title" id="work-title">Selected case studies</h2>
-        <p class="section-lead">Ten projects: nine Power BI dashboards covering energy markets, insurance risk, supply chain, HR, banking, financial forecasting, disaster mapping, survey analysis and customer behavior, plus a PostgreSQL data warehouse. Open any project for the full write-up and screenshots.</p>
+        <p class="section-lead">My professional project at Al Baraka Bank, followed by ten portfolio projects: nine Power BI dashboards covering energy markets, insurance risk, supply chain, HR, banking, financial forecasting, disaster mapping, survey analysis and customer behavior, plus a PostgreSQL data warehouse. Open any project for the full write-up.</p>
       </div>
     </div>
 
     <ul class="project-grid">
+
+      <!-- Professional work -->
+      <li class="card card-pro reveal">
+        <div class="card-media card-media-diagram">
+          <svg class="arch arch-h" viewBox="0 0 640 400" role="img" aria-label="Pipeline: bank source data flows through Azure Data Factory into Azure SQL and Databricks, then into a Power BI model with 80+ DAX measures used by 25+ managers."><text class="cap" x="8" y="40">ATM CASH FORECASTING · 24 ATMS · 12 BRANCHES</text><path class="ln" d="M144 200H162M304 200H316V120H322M316 200V280H322M464 120H472V200H478M464 280H472V200M558 236V292"/><path class="ah" d="M168 200l-8-5v10zM328 120l-8-5v10zM328 280l-8-5v10zM484 200l-8-5v10zM558 300l-5-8h10z"/><g class="n"><rect x="8" y="164" width="136" height="72" rx="8"/><text x="76.0" y="195">Bank source</text><text x="76.0" y="219">data</text></g><g class="n"><rect x="168" y="164" width="136" height="72" rx="8"/><text x="236.0" y="195">Azure Data</text><text x="236.0" y="219">Factory</text></g><g class="n"><rect x="328" y="84" width="136" height="72" rx="8"/><text x="396.0" y="127">Azure SQL</text></g><g class="n"><rect x="328" y="244" width="136" height="72" rx="8"/><text x="396.0" y="287">Databricks</text></g><g class="n"><rect x="484" y="164" width="148" height="72" rx="8"/><text x="558.0" y="195">Power BI</text><text class="sub" x="558.0" y="217">80+ DAX measures</text></g><g class="n out"><rect x="484" y="300" width="148" height="68" rx="8"/><text x="558.0" y="331">25+ managers</text><text class="sub" x="558.0" y="353">same-day figures</text></g></svg>
+          <span class="card-count">Architecture diagram</span>
+        </div>
+        <div class="card-body">
+          <p class="label card-kicker"><span class="num">Featured</span><span>Professional work · Banking</span></p>
+          <h3 class="card-title">ATM Cash Forecasting &amp; BI Reporting</h3>
+          <p class="card-summary">Al Baraka Bank: replaced spreadsheet reporting with an Azure and Power BI pipeline for 24 ATMs across 12 branches.</p>
+          <div class="metrics">
+            <div><div class="metric-val">50%</div><div class="metric-lbl">Less weekly prep time</div></div>
+            <div><div class="metric-val">25+</div><div class="metric-lbl">Managers on same-day figures</div></div>
+            <div><div class="metric-val">80+</div><div class="metric-lbl">DAX measures</div></div>
+          </div>
+          <div class="card-foot">
+            <span class="card-tools">Python · Azure · Databricks · Power BI</span>
+            <button class="card-open link-arrow" type="button" data-case="case-bank">Read case study<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+      </li>
 
       <!-- 01 -->
       <li class="card reveal">
@@ -683,6 +714,35 @@ textarea.input { min-height: 140px; resize: vertical; }
 
 <!-- ══ CASE STUDY DETAILS (open from the cards) ══ -->
 
+<dialog class="case" id="case-bank" aria-labelledby="case-bank-title">
+  <div class="case-head">
+    <div><p class="label">Professional work · Al Baraka Bank, Syria</p><h3 id="case-bank-title">ATM Cash Forecasting &amp; BI Reporting</h3></div>
+    <button class="icon-btn case-close" type="button" aria-label="Close case study"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="case-scroll">
+    <div class="case-top">
+      <dl class="par">
+        <div><dt>Problem</dt><dd>Reporting ran on spreadsheets that took about 6 hours a week to prepare, and managers did not get same-day figures.</dd></div>
+        <div><dt>Approach</dt><dd>An end-to-end ATM cash forecasting and Power BI reporting project for 24 ATMs across 12 branches, built in a team of five in the bank's technology department. Azure Data Factory loads the data into Azure SQL and Databricks, and a Power BI model with 80+ DAX measures serves the reports. Stack: Python, Azure Data Factory, Azure SQL, Databricks and Power BI.</dd></div>
+        <div><dt>Result</dt><dd>Replaced the spreadsheet reporting, cut weekly preparation time in half and moved 25+ managers to same-day figures.</dd></div>
+      </dl>
+      <div class="case-side">
+        <div class="case-metrics">
+          <div class="case-metric"><span>Weekly prep time</span><span>Halved</span></div>
+          <div class="case-metric"><span>Managers on same-day figures</span><span>25+</span></div>
+          <div class="case-metric"><span>ATMs</span><span>24</span></div>
+          <div class="case-metric"><span>Branches</span><span>12</span></div>
+          <div class="case-metric"><span>DAX measures</span><span>80+</span></div>
+        </div>
+        <ul class="tags"><li class="tag">Python</li><li class="tag">Azure Data Factory</li><li class="tag">Azure SQL</li><li class="tag">Databricks</li><li class="tag">Power BI</li><li class="tag">DAX</li><li class="tag">Forecasting</li></ul>
+      </div>
+    </div>
+    <figure class="diagram-fig"><svg class="arch arch-h" viewBox="0 0 640 400" role="img" aria-label="Pipeline: bank source data flows through Azure Data Factory into Azure SQL and Databricks, then into a Power BI model with 80+ DAX measures used by 25+ managers."><text class="cap" x="8" y="40">ATM CASH FORECASTING · 24 ATMS · 12 BRANCHES</text><path class="ln" d="M144 200H162M304 200H316V120H322M316 200V280H322M464 120H472V200H478M464 280H472V200M558 236V292"/><path class="ah" d="M168 200l-8-5v10zM328 120l-8-5v10zM328 280l-8-5v10zM484 200l-8-5v10zM558 300l-5-8h10z"/><g class="n"><rect x="8" y="164" width="136" height="72" rx="8"/><text x="76.0" y="195">Bank source</text><text x="76.0" y="219">data</text></g><g class="n"><rect x="168" y="164" width="136" height="72" rx="8"/><text x="236.0" y="195">Azure Data</text><text x="236.0" y="219">Factory</text></g><g class="n"><rect x="328" y="84" width="136" height="72" rx="8"/><text x="396.0" y="127">Azure SQL</text></g><g class="n"><rect x="328" y="244" width="136" height="72" rx="8"/><text x="396.0" y="287">Databricks</text></g><g class="n"><rect x="484" y="164" width="148" height="72" rx="8"/><text x="558.0" y="195">Power BI</text><text class="sub" x="558.0" y="217">80+ DAX measures</text></g><g class="n out"><rect x="484" y="300" width="148" height="68" rx="8"/><text x="558.0" y="331">25+ managers</text><text class="sub" x="558.0" y="353">same-day figures</text></g></svg><svg class="arch arch-v" viewBox="0 0 340 520" role="img" aria-label="Pipeline: bank source data flows through Azure Data Factory into Azure SQL and Databricks, then into a Power BI model with 80+ DAX measures used by 25+ managers."><text class="cap" x="170" y="28" text-anchor="middle" style="text-anchor:middle">24 ATMS · 12 BRANCHES</text><path class="ln" d="M170 112V136M170 206V222M88 222H252M88 222V238M252 222V238M88 308V324M252 308V324M88 324H252M170 324V340M170 410V434"/><path class="ah" d="M170 142l-5-8h10zM88 244l-5-8h10zM252 244l-5-8h10zM170 346l-5-8h10zM170 440l-5-8h10z"/><g class="n"><rect x="95" y="48" width="150" height="64" rx="8"/><text x="170.0" y="76">Bank source</text><text x="170.0" y="99">data</text></g><g class="n"><rect x="95" y="142" width="150" height="64" rx="8"/><text x="170.0" y="170">Azure Data</text><text x="170.0" y="193">Factory</text></g><g class="n"><rect x="13" y="244" width="150" height="64" rx="8"/><text x="88.0" y="283">Azure SQL</text></g><g class="n"><rect x="177" y="244" width="150" height="64" rx="8"/><text x="252.0" y="283">Databricks</text></g><g class="n"><rect x="95" y="346" width="150" height="64" rx="8"/><text x="170.0" y="374">Power BI</text><text class="sub" x="170.0" y="395">80+ DAX measures</text></g><g class="n out"><rect x="95" y="440" width="150" height="64" rx="8"/><text x="170.0" y="468">25+ managers</text><text class="sub" x="170.0" y="489">same-day figures</text></g></svg></figure>
+    <p class="diagram-note">Pipeline architecture. Bank data and report screenshots are not shown because they are internal.</p>
+    <div class="case-foot"><span>Internal project at Al Baraka Bank, so there are no public files.</span></div>
+  </div>
+</dialog>
+
 <dialog class="case" id="case-10" aria-labelledby="case-10-title">
   <div class="case-head">
     <div><p class="label">01 · Energy Analytics</p><h3 id="case-10-title">European Gas Storage &amp; LNG Analysis</h3></div>
@@ -738,7 +798,7 @@ textarea.input { min-height: 140px; resize: vertical; }
     <div class="gallery single">
       <figure><a href="screenshots/insurance-01-dashboard.png" target="_blank" rel="noopener"><img src="screenshots/insurance-01-dashboard.png" alt="Insurance risk and claims dashboard with KPI panel and eight dynamic charts" loading="lazy"></a><figcaption>Risk dashboard with KPI panel and eight dynamic charts</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><!-- Replace # with a project link --><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="https://github.com/ramaalmoujahed/Power_BI/tree/main/Insurance-Risk-Claims-Analysis" target="_blank" rel="noopener">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
   </div>
 </dialog>
 
@@ -770,7 +830,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <figure><a href="screenshots/SA_2.png" target="_blank" rel="noopener"><img src="screenshots/SA_2.png" alt="Inventory and production page with defect rate and stock levels" loading="lazy"></a><figcaption>Inventory and production: defect rate and stock levels</figcaption></figure>
       <figure><a href="screenshots/SA_4.png" target="_blank" rel="noopener"><img src="screenshots/SA_4.png" alt="Customer page with revenue, profit and discount analysis" loading="lazy"></a><figcaption>Customers: revenue, profit and discount analysis</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="https://github.com/ramaalmoujahed/Power_BI/tree/main/SAMSUNG-PowerBI-Analysis" target="_blank" rel="noopener">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
   </div>
 </dialog>
 
@@ -784,7 +844,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <dl class="par">
         <div><dt>Problem</dt><dd>Give HR one clear view of salary, headcount and tenure across the workforce.</dd></div>
         <div><dt>Approach</dt><dd>Dynamic measure switcher built on a disconnected parameter table, so KPI cards toggle between total and average views of salary, employee count and tenure.</dd></div>
-        <div><dt>Result</dt><dd><span class="ph">[add result here]</span></dd></div>
+        <div><dt>Result</dt><dd>Houston is the largest unit by headcount (911) and salary cost ($87.1M), and Los Angeles the smallest (843, $79.8M). Average salaries across all 15 departments are within 2.5% of each other ($94.0K to $96.1K), and New York City has the most sick days per employee (6.68).</dd></div>
       </dl>
       <div class="case-side">
         <div class="case-metrics">
@@ -799,7 +859,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <figure><a href="screenshots/hr-03-averages.png" target="_blank" rel="noopener"><img src="screenshots/hr-03-averages.png" alt="Averages report" loading="lazy"></a><figcaption>Averages</figcaption></figure>
       <figure><a href="screenshots/hr-05-business-unit.png" target="_blank" rel="noopener"><img src="screenshots/hr-05-business-unit.png" alt="Business Unit report" loading="lazy"></a><figcaption>Business units</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="https://github.com/ramaalmoujahed/Power_BI/tree/main/Human%20Resources%20Analysis" target="_blank" rel="noopener">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
   </div>
 </dialog>
 
@@ -813,7 +873,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <dl class="par">
         <div><dt>Problem</dt><dd>Segment bank customers by geography, demographics and account balance.</dd></div>
         <div><dt>Approach</dt><dd>US state map, age and balance histograms and demographic clustering across four report pages.</dd></div>
-        <div><dt>Result</dt><dd><span class="ph">[add result here]</span></dd></div>
+        <div><dt>Result</dt><dd>California holds over half of the 3,994 customers and of the $236.9M in balances (2,152 customers, $126.2M). White-collar customers hold almost twice the balance of blue-collar customers ($116.1M vs $61.3M), and 70% of customers are 25 to 45 years old.</dd></div>
       </dl>
       <div class="case-side">
         <div class="case-metrics">
@@ -828,7 +888,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <figure><a href="screenshots/boa-02-age-balance.png" target="_blank" rel="noopener"><img src="screenshots/boa-02-age-balance.png" alt="Age and balance distribution" loading="lazy"></a><figcaption>Age and balance distribution</figcaption></figure>
       <figure><a href="screenshots/boa-03-balance-breakdown.png" target="_blank" rel="noopener"><img src="screenshots/boa-03-balance-breakdown.png" alt="Balance breakdown" loading="lazy"></a><figcaption>Balance breakdown</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="https://github.com/ramaalmoujahed/Power_BI/tree/main/America_Bank" target="_blank" rel="noopener">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
   </div>
 </dialog>
 
@@ -842,7 +902,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <dl class="par">
         <div><dt>Problem</dt><dd>Combine historical financial performance with a forward-looking sales view.</dd></div>
         <div><dt>Approach</dt><dd>Sales, margin and COGS analysis alongside a forecast band, with custom tooltips and a geographic bubble map.</dd></div>
-        <div><dt>Result</dt><dd><span class="ph">[add result here]</span></dd></div>
+        <div><dt>Result</dt><dd>Across $118.7M in sales, cost of goods sold of $101.8M leaves a $16.9M margin, a profit rate of 16.6%.</dd></div>
       </dl>
       <div class="case-side">
         <div class="case-metrics">
@@ -859,7 +919,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <figure><a href="screenshots/fin-03-geo-trend.png" target="_blank" rel="noopener"><img src="screenshots/fin-03-geo-trend.png" alt="Geographic bubble map with trend" loading="lazy"></a><figcaption>Geographic bubble map with trend</figcaption></figure>
       <figure><a href="screenshots/fin-04-kpi-strip.png" target="_blank" rel="noopener"><img src="screenshots/fin-04-kpi-strip.png" alt="KPI strip with sparklines" loading="lazy"></a><figcaption>KPI strip with sparklines</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="https://github.com/ramaalmoujahed/Power_BI/tree/main/Financials-PowerBI-Analysis" target="_blank" rel="noopener">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
   </div>
 </dialog>
 
@@ -873,7 +933,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <dl class="par">
         <div><dt>Problem</dt><dd>Compare the human and financial impact of 2017 US natural disasters (hurricanes, wildfires, floods, drought and freeze events) by state.</dd></div>
         <div><dt>Approach</dt><dd>US shape map with state-level breakdowns of deaths and losses, plus a custom image-based chiclet slicer for filtering by disaster type.</dd></div>
-        <div><dt>Result</dt><dd><span class="ph">[add result here]</span></dd></div>
+        <div><dt>Result</dt><dd>Texas ($126.6B) and Puerto Rico ($90B) account for about 72% of the $301.7B in losses. Florida recorded the most deaths: 100 of the 337 in total.</dd></div>
       </dl>
       <div class="case-side">
         <div class="case-metrics">
@@ -889,7 +949,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <figure><a href="screenshots/disaster-02-state-detail.png" target="_blank" rel="noopener"><img src="screenshots/disaster-02-state-detail.png" alt="Deaths and losses by state" loading="lazy"></a><figcaption>Deaths and losses by state</figcaption></figure>
       <figure><a href="screenshots/disaster-03-summary-table.png" target="_blank" rel="noopener"><img src="screenshots/disaster-03-summary-table.png" alt="Summary table with pie chart" loading="lazy"></a><figcaption>Summary table</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span></div>
   </div>
 </dialog>
 
@@ -903,7 +963,7 @@ textarea.input { min-height: 140px; resize: vertical; }
       <dl class="par">
         <div><dt>Problem</dt><dd>Understand what holds back workplace productivity.</dd></div>
         <div><dt>Approach</dt><dd>Survey dashboard breaking down self-reported blockers such as distractions, interruptions and time management, with filtering by age group.</dd></div>
-        <div><dt>Result</dt><dd><span class="ph">[add result here]</span></dd></div>
+        <div><dt>Result</dt><dd>In the 18 to 21 age group, distractions such as social media are the most common blocker (31 respondents), well ahead of poor time management (16).</dd></div>
       </dl>
       <div class="case-side">
         <div class="case-metrics">
@@ -915,7 +975,7 @@ textarea.input { min-height: 140px; resize: vertical; }
     <div class="gallery single">
       <figure><a href="screenshots/productivity-01-survey.png" target="_blank" rel="noopener"><img src="screenshots/productivity-01-survey.png" alt="Productivity survey dashboard" loading="lazy"></a><figcaption>Productivity survey dashboard</figcaption></figure>
     </div>
-    <div class="case-foot"><span>Click any screenshot to open it full size.</span><a class="link-arrow" href="#">View project<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+    <div class="case-foot"><span>Click any screenshot to open it full size.</span></div>
   </div>
 </dialog>
 
@@ -1025,9 +1085,9 @@ textarea.input { min-height: 140px; resize: vertical; }
         <h3 class="label">Experience</h3>
         <article class="entry">
           <p class="entry-period">Jan 2025 – Mar 2026 · Full time</p>
-          <h4 class="entry-role">Data Analyst</h4>
+          <h4 class="entry-role">Data Analyst &amp; BI Reporting</h4>
           <p class="entry-org">Al Baraka Bank, Syria</p>
-          <p class="entry-desc">Built Power BI dashboards for branch performance, transaction volumes and digital service usage, giving management a single real-time view of operational KPIs. Designed star-schema data models and optimized DAX calculations for 500K+ daily transactions.</p>
+          <p class="entry-desc">Worked in the technology department, in a team of five, on an end-to-end ATM cash forecasting and Power BI reporting project covering 24 ATMs across 12 branches. Stack: Python, Azure Data Factory, Azure SQL, Databricks and Power BI with 80+ DAX measures. Replaced spreadsheet reporting that took about 6 hours a week to prepare, cut preparation time in half and moved 25+ managers to same-day figures.</p>
         </article>
         <article class="entry">
           <p class="entry-period">Jun 2024 – Aug 2024 · Internship</p>
@@ -1091,23 +1151,6 @@ textarea.input { min-height: 140px; resize: vertical; }
           <li><a class="contact-row" href="https://github.com/ramaalmoujahed" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="contact-row-text"><span class="label">GitHub</span><span class="contact-row-value">github.com/ramaalmoujahed</span></span></a></li>
           <li><div class="contact-row"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span class="contact-row-text"><span class="label">Location</span><span class="contact-row-value">Hagen, Germany</span></span></div></li>
         </ul>
-      </div>
-      <div class="form-panel reveal">
-        <h3>Send a message</h3>
-        <!-- Replace [YOUR_FORMSPREE_ID] with your form ID from formspree.io -->
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/[YOUR_FORMSPREE_ID]" method="POST">
-          <input type="hidden" name="_subject" value="New message from portfolio">
-          <div class="hp" aria-hidden="true"><label for="cf-gotcha">Leave empty</label><input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-          <div class="form-row">
-            <div class="field"><label for="cf-name">Name</label><input class="input" type="text" id="cf-name" name="name" autocomplete="name" required></div>
-            <div class="field"><label for="cf-email">Email</label><input class="input" type="email" id="cf-email" name="email" autocomplete="email" required></div>
-          </div>
-          <div class="field"><label for="cf-message">Message</label><textarea class="input" id="cf-message" name="message" placeholder="Tell me about the role or project" required></textarea></div>
-          <div class="form-foot">
-            <button type="submit" class="btn btn-solid">Send message</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
       </div>
     </div>
   </div>
@@ -1201,27 +1244,6 @@ textarea.input { min-height: 140px; resize: vertical; }
     Object.keys(byId).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
-  /* Contact form via Formspree */
-  var form = document.getElementById('contact-form');
-  var statusEl = document.getElementById('form-status');
-  function setStatus(msg, kind) { statusEl.textContent = msg; statusEl.className = 'form-status' + (kind ? ' ' + kind : ''); }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (form.getAttribute('action').indexOf('[YOUR_FORMSPREE_ID]') !== -1) {
-      setStatus('The form is not connected yet. Please email me directly.', 'err');
-      return;
-    }
-    var btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true;
-    setStatus('Sending…');
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then(function (res) {
-        if (res.ok) { form.reset(); setStatus('Thank you. Your message has been sent.', 'ok'); }
-        else { setStatus('Something went wrong. Please email me directly.', 'err'); }
-      })
-      .catch(function () { setStatus('Network error. Please email me directly.', 'err'); })
-      .then(function () { btn.disabled = false; });
-  });
 })();
 </script>
 </body>
